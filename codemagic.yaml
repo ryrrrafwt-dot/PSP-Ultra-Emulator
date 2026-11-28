@@ -1,0 +1,12 @@
+workflows:
+  android-arm32-arm64:
+    name: PSP Ultra Emulator - ARM 32-bit + 64-bit
+    max_build_duration: 60
+    environment:
+      java: 17
+    scripts:
+      - name: Build APK
+        script: |
+          gradle assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
